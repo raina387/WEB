@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDev Academy - Platform Pembelajaran Web Development Modern</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tech-blue': '#0ea5e9',
+                        'tech-purple': '#8b5cf6',
+                        'tech-cyan': '#06b6d4',
+                        'tech-emerald': '#10b981',
+                        'tech-orange': '#f59e0b',
+                        'tech-red': '#ef4444',
+                        'dark-bg': '#0f172a',
+                        'dark-surface': '#1e293b',
+                        'dark-card': '#334155',
+                    },
+                    fontFamily: {
+                        'tech': ['Inter', 'system-ui', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'gradient': 'gradient 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark-bg via-slate-900 to-dark-bg text-white font-tech overflow-x-hidden">
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-dark-bg flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-tech-blue border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="text-xl font-semibold text-tech-blue">TechDev Academy</h2>
+            <p class="text-gray-400 mt-2">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark-surface/90 backdrop-blur-lg border-b border-gray-700 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-tech-blue to-tech-purple rounded-lg flex items-center justify-center">
+                        <i class="fas fa-code text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-tech-blue to-tech-purple bg-clip-text text-transparent">
+                            TechDev Academy
+                        </h1>
+                        <p class="text-xs text-gray-400">Modern Web Development</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-tech-blue transition-colors duration-300">Home</a>
+                    <a href="#courses" class="nav-link text-gray-300 hover:text-tech-blue transition-colors duration-300">Courses</a>
+                    <a href="#introduction" class="nav-link text-gray-300 hover:text-tech-blue transition-colors duration-300">Pengenalan</a>
+                    <a href="#playground" class="nav-link text-gray-300 hover:text-tech-blue transition-colors duration-300">Playground</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-tech-blue transition-colors duration-300">Projects</a>
+                    <a href="#community" class="nav-link text-gray-300 hover:text-tech-blue transition-colors duration-300">Community</a>
+                    
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-dark-card hover:bg-gray-600 transition-colors duration-300">
+                        <i class="fas fa-moon text-tech-blue"></i>
+                    </button>
+                    
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-sm"></i>
+                        </div>
+                        <span class="text-sm text-gray-300">Student</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-dark-card">
+                    <i class="fas fa-bars text-tech-blue"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-dark-surface border-t border-gray-700 hidden">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block text-gray-300 hover:text-tech-blue transition-colors duration-300">Home</a>
+                <a href="#courses" class="block text-gray-300 hover:text-tech-blue transition-colors duration-300">Courses</a>
+                <a href="#introduction" class="block text-gray-300 hover:text-tech-blue transition-colors duration-300">Pengenalan</a>
+                <a href="#playground" class="block text-gray-300 hover:text-tech-blue transition-colors duration-300">Playground</a>
+                <a href="#projects" class="block text-gray-300 hover:text-tech-blue transition-colors duration-300">Projects</a>
+                <a href="#community" class="block text-gray-300 hover:text-tech-blue transition-colors duration-300">Community</a>
+                <div class="pt-3 border-t border-gray-700">
+                    <button id="mobile-theme-toggle" class="flex items-center space-x-2 text-gray-300 hover:text-tech-blue transition-colors duration-300">
+                        <i class="fas fa-moon text-tech-blue"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center relative overflow-hidden">
+            <!-- Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-tech-blue/20 via-transparent to-tech-purple/20"></div>
+            <div class="absolute top-20 left-10 w-72 h-72 bg-tech-blue/10 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-tech-purple/10 rounded-full blur-3xl animate-pulse-slow"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Content -->
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                                <span class="bg-gradient-to-r from-tech-blue via-tech-purple to-tech-cyan bg-clip-text text-transparent animate-gradient">
+                                    Master Modern
+                                </span>
+                                <br>
+                                <span class="text-white">Web Development</span>
+                            </h1>
+                            <p class="text-xl text-gray-300 leading-relaxed">
+                                Pelajari teknologi web terdepan dengan platform pembelajaran interaktif yang dirancang untuk developer masa depan.
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="px-8 py-4 bg-gradient-to-r from-tech-blue to-tech-purple rounded-xl font-semibold text-white hover:shadow-lg hover:shadow-tech-blue/25 transition-all duration-300 transform hover:-translate-y-1">
+                                <i class="fas fa-rocket mr-2"></i>
+                                Start Learning
+                            </button>
+                            <button class="px-8 py-4 border border-tech-blue/50 rounded-xl font-semibold text-tech-blue hover:bg-tech-blue/10 transition-all duration-300">
+                                <i class="fas fa-play mr-2"></i>
+                                Watch Demo
+                            </button>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="grid grid-cols-3 gap-6 pt-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-tech-blue">50+</div>
+                                <div class="text-sm text-gray-400">Courses</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-tech-emerald">10K+</div>
+                                <div class="text-sm text-gray-400">Students</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-tech-orange">95%</div>
+                                <div class="text-sm text-gray-400">Success Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Content - Interactive Code Preview -->
+                    <div class="relative">
+                        <div class="bg-dark-card/50 backdrop-blur-lg rounded-2xl p-6 border border-gray-700 shadow-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <span class="text-sm text-gray-400 font-mono">app.tsx</span>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="text-tech-blue font-mono text-sm">
+                                    <span class="text-tech-purple">import</span> React <span class="text-tech-purple">from</span> <span class="text-tech-emerald">'react'</span>;
+                                </div>
+                                <div class="text-tech-blue font-mono text-sm">
+                                    <span class="text-tech-purple">import</span> {`{ useState }`} <span class="text-tech-purple">from</span> <span class="text-tech-emerald">'react'</span>;
+                                </div>
+                                <div class="text-white font-mono text-sm">
+                                    <span class="text-tech-purple">const</span> <span class="text-tech-cyan">App</span> = () => {`{`}
+                                </div>
+                                <div class="text-white font-mono text-sm ml-4">
+                                    <span class="text-tech-purple">const</span> [count, setCount] = <span class="text-tech-cyan">useState</span>(<span class="text-tech-orange">0</span>);
+                                </div>
+                                <div class="text-white font-mono text-sm ml-4">
+                                    <span class="text-tech-purple">return</span> (
+                                </div>
+                                <div class="text-white font-mono text-sm ml-8">
+                                    &lt;<span class="text-tech-emerald">div</span> <span class="text-tech-blue">className</span>=<span class="text-tech-emerald">"app"</span>&gt;
+                                </div>
+                                <div class="text-white font-mono text-sm ml-12">
+                                    &lt;<span class="text-tech-emerald">h1</span>&gt;Count: {`{count}`}&lt;/<span class="text-tech-emerald">h1</span>&gt;
+                                </div>
+                                <div class="text-white font-mono text-sm ml-12">
+                                    &lt;<span class="text-tech-emerald">button</span> <span class="text-tech-blue">onClick</span>={`{() => setCount(count + 1)}`}&gt;
+                                </div>
+                                <div class="text-white font-mono text-sm ml-16">
+                                    Increment
+                                </div>
+                                <div class="text-white font-mono text-sm ml-12">
+                                    &lt;/<span class="text-tech-emerald">button</span>&gt;
+                                </div>
+                                <div class="text-white font-mono text-sm ml-8">
+                                    &lt;/<span class="text-tech-emerald">div</span>&gt;
+                                </div>
+                                <div class="text-white font-mono text-sm ml-4">
+                                    );
+                                </div>
+                                <div class="text-white font-mono text-sm">
+                                    {`};`}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-4 -right-4 w-8 h-8 bg-tech-blue rounded-full animate-bounce-slow"></div>
+                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-tech-purple rounded-full animate-bounce-slow" style="animation-delay: 1s;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="py-20 bg-dark-surface/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                        <span class="bg-gradient-to-r from-tech-blue to-tech-purple bg-clip-text text-transparent">
+                            Learning Paths
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Pilih jalur pembelajaran yang sesuai dengan tujuan karir Anda. Setiap path dirancang untuk memberikan pengalaman belajar yang terstruktur dan komprehensif.
+                    </p>
+                </div>
+
+                <!-- Course Cards -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Frontend Development -->
+                    <div class="course-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-blue/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-tech-blue to-tech-cyan rounded-xl flex items-center justify-center">
+                                <i class="fas fa-palette text-white text-2xl"></i>
+                            </div>
+                            <div class="text-sm text-tech-emerald font-semibold">Beginner</div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-white">Frontend Development</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Pelajari HTML5, CSS3, JavaScript ES6+, React, dan Vue.js untuk membangun antarmuka pengguna yang modern dan responsif.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                HTML5 & CSS3 Fundamentals
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                JavaScript ES6+ & DOM
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                React & Vue.js
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Responsive Design
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-400">
+                                <i class="fas fa-clock mr-1"></i>
+                                40 hours
+                            </div>
+                            <button class="px-6 py-2 bg-gradient-to-r from-tech-blue to-tech-cyan rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-blue/25 transition-all duration-300">
+                                Start Course
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Backend Development -->
+                    <div class="course-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-purple/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-tech-purple to-tech-blue rounded-xl flex items-center justify-center">
+                                <i class="fas fa-server text-white text-2xl"></i>
+                            </div>
+                            <div class="text-sm text-tech-orange font-semibold">Intermediate</div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-white">Backend Development</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Kuasai Node.js, Express, MongoDB, PostgreSQL, dan sistem autentikasi untuk membangun API yang robust dan scalable.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Node.js & Express
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Database Design
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                RESTful APIs
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Authentication & Security
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-400">
+                                <i class="fas fa-clock mr-1"></i>
+                                60 hours
+                            </div>
+                            <button class="px-6 py-2 bg-gradient-to-r from-tech-purple to-tech-blue rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-purple/25 transition-all duration-300">
+                                Start Course
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Full Stack Development -->
+                    <div class="course-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-emerald/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-xl flex items-center justify-center">
+                                <i class="fas fa-layer-group text-white text-2xl"></i>
+                            </div>
+                            <div class="text-sm text-tech-red font-semibold">Advanced</div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-white">Full Stack Development</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Gabungkan frontend dan backend skills untuk membangun aplikasi web lengkap dengan teknologi modern seperti Next.js dan TypeScript.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Next.js & TypeScript
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Microservices
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                DevOps & Deployment
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Performance Optimization
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-400">
+                                <i class="fas fa-clock mr-1"></i>
+                                80 hours
+                            </div>
+                            <button class="px-6 py-2 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-emerald/25 transition-all duration-300">
+                                Start Course
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Development -->
+                    <div class="course-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-tech-orange to-tech-red rounded-xl flex items-center justify-center">
+                                <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                            </div>
+                            <div class="text-sm text-tech-blue font-semibold">Intermediate</div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-white">Mobile Development</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Pelajari React Native dan Flutter untuk membangun aplikasi mobile cross-platform yang performant dan native-like.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                React Native
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Flutter & Dart
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Mobile UI/UX
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                App Store Deployment
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-400">
+                                <i class="fas fa-clock mr-1"></i>
+                                50 hours
+                            </div>
+                            <button class="px-6 py-2 bg-gradient-to-r from-tech-orange to-tech-red rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-orange/25 transition-all duration-300">
+                                Start Course
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DevOps & Cloud -->
+                    <div class="course-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-cyan/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-tech-cyan to-tech-blue rounded-xl flex items-center justify-center">
+                                <i class="fas fa-cloud text-white text-2xl"></i>
+                            </div>
+                            <div class="text-sm text-tech-purple font-semibold">Advanced</div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-white">DevOps & Cloud</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Pelajari Docker, Kubernetes, AWS, dan CI/CD untuk mengelola infrastruktur cloud dan deployment yang efisien.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Docker & Kubernetes
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                AWS & Azure
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                CI/CD Pipelines
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Monitoring & Logging
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-400">
+                                <i class="fas fa-clock mr-1"></i>
+                                70 hours
+                            </div>
+                            <button class="px-6 py-2 bg-gradient-to-r from-tech-cyan to-tech-blue rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-cyan/25 transition-all duration-300">
+                                Start Course
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI & Machine Learning -->
+                    <div class="course-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-red/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-tech-red to-tech-purple rounded-xl flex items-center justify-center">
+                                <i class="fas fa-brain text-white text-2xl"></i>
+                            </div>
+                            <div class="text-sm text-tech-emerald font-semibold">Expert</div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-white">AI & Machine Learning</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Eksplorasi Python, TensorFlow, PyTorch, dan implementasi AI dalam aplikasi web modern dengan API yang cerdas.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Python & Data Science
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                TensorFlow & PyTorch
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                Neural Networks
+                            </div>
+                            <div class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check-circle text-tech-emerald mr-3"></i>
+                                AI APIs Integration
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-400">
+                                <i class="fas fa-clock mr-1"></i>
+                                90 hours
+                            </div>
+                            <button class="px-6 py-2 bg-gradient-to-r from-tech-red to-tech-purple rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-red/25 transition-all duration-300">
+                                Start Course
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pengenalan Web Development Section -->
+        <section id="introduction" class="py-20 bg-gradient-to-br from-dark-bg via-dark-surface to-dark-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                        <span class="bg-gradient-to-r from-tech-blue to-tech-purple bg-clip-text text-transparent">
+                            🚀 Pengenalan Web Development
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Pelajari dasar-dasar HTML, CSS, dan JavaScript untuk membangun website yang menakjubkan!
+                    </p>
+                </div>
+
+                <!-- HTML Introduction -->
+                <div class="mb-16">
+                    <div class="bg-gradient-to-r from-orange-500/10 to-red-500/10 backdrop-blur-lg rounded-2xl p-8 border border-orange-500/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fab fa-html5 text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-orange-300">HTML (HyperText Markup Language)</h3>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <p class="text-gray-300 text-lg leading-relaxed">
+                                HTML adalah fondasi dari setiap website. Ini adalah bahasa markup yang digunakan untuk membuat struktur dan konten halaman web. HTML menggunakan tag-tag untuk mendefinisikan elemen-elemen seperti heading, paragraf, gambar, link, dan form. HTML5 memperkenalkan semantic elements yang memberikan makna lebih pada struktur konten.
+                            </p>
+                        </div>
+
+                        <!-- HTML Fundamentals -->
+                        <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                            <!-- Basic Structure -->
+                            <div class="bg-dark-surface/50 rounded-lg p-4 border border-orange-500/20">
+                                <h4 class="text-orange-300 font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-code mr-2"></i>
+                                    Struktur Dasar
+                                </h4>
+                                <div class="bg-black/40 rounded p-3 mb-3">
+                                    <code class="text-green-300 text-xs">
+                                        &lt;!DOCTYPE html&gt;<br>
+                                        &lt;html lang="id"&gt;<br>
+                                        &nbsp;&nbsp;&lt;head&gt;<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;meta charset="UTF-8"&gt;<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Judul&lt;/title&gt;<br>
+                                        &nbsp;&nbsp;&lt;/head&gt;<br>
+                                        &nbsp;&nbsp;&lt;body&gt;<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Konten --&gt;<br>
+                                        &nbsp;&nbsp;&lt;/body&gt;<br>
+                                        &lt;/html&gt;
+                                    </code>
+                                </div>
+                                <p class="text-gray-300 text-sm">
+                                    DOCTYPE mendefinisikan versi HTML, lang untuk accessibility, meta untuk encoding.
+                                </p>
+                            </div>
+
+                            <!-- Semantic Elements -->
+                            <div class="bg-dark-surface/50 rounded-lg p-4 border border-orange-500/20">
+                                <h4 class="text-orange-300 font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-sitemap mr-2"></i>
+                                    Semantic Elements
+                                </h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;header&gt;</span>
+                                        <code class="text-blue-300">Header</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;nav&gt;</span>
+                                        <code class="text-blue-300">Navigasi</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;main&gt;</span>
+                                        <code class="text-blue-300">Konten utama</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;section&gt;</span>
+                                        <code class="text-blue-300">Bagian konten</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;article&gt;</span>
+                                        <code class="text-blue-300">Artikel</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;aside&gt;</span>
+                                        <code class="text-blue-300">Sidebar</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;footer&gt;</span>
+                                        <code class="text-blue-300">Footer</code>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Elements -->
+                            <div class="bg-dark-surface/50 rounded-lg p-4 border border-orange-500/20">
+                                <h4 class="text-orange-300 font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-wpforms mr-2"></i>
+                                    Form Elements
+                                </h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;form&gt;</span>
+                                        <code class="text-blue-300">Container form</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;input&gt;</span>
+                                        <code class="text-blue-300">Input field</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;textarea&gt;</span>
+                                        <code class="text-blue-300">Text area</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;select&gt;</span>
+                                        <code class="text-blue-300">Dropdown</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;button&gt;</span>
+                                        <code class="text-blue-300">Tombol</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;label&gt;</span>
+                                        <code class="text-blue-300">Label form</code>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">&lt;fieldset&gt;</span>
+                                        <code class="text-blue-300">Grouping</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced HTML Concepts -->
+                        <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <h4 class="text-orange-300 font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-cogs mr-2"></i>
+                                    Konsep Lanjutan HTML
+                                </h4>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-dark-surface/30 rounded-lg p-4">
+                                        <h5 class="text-yellow-300 font-semibold mb-2">🔗 Attributes & Data Attributes</h5>
+                                        <div class="bg-black/40 rounded p-3 mb-2">
+                                            <code class="text-green-300 text-sm">
+                                                &lt;div id="container" class="box" data-value="123"&gt;<br>
+                                                &nbsp;&nbsp;&lt;img src="image.jpg" alt="Deskripsi" loading="lazy"&gt;<br>
+                                                &nbsp;&nbsp;&lt;a href="#section" target="_blank" rel="noopener"&gt;Link&lt;/a&gt;<br>
+                                                &lt;/div&gt;
+                                            </code>
+                                        </div>
+                                        <p class="text-gray-300 text-sm">
+                                            Attributes memberikan informasi tambahan pada elemen. Data attributes untuk menyimpan data custom.
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-dark-surface/30 rounded-lg p-4">
+                                        <h5 class="text-yellow-300 font-semibold mb-2">📋 Accessibility (A11y)</h5>
+                                        <div class="bg-black/40 rounded p-3 mb-2">
+                                            <code class="text-green-300 text-sm">
+                                                &lt;img src="chart.png" alt="Grafik penjualan Q1 2024"&gt;<br>
+                                                &lt;button aria-label="Tutup dialog"&gt;×&lt;/button&gt;<br>
+                                                &lt;div role="alert" aria-live="polite"&gt;Pesan penting&lt;/div&gt;<br>
+                                                &lt;input type="email" aria-describedby="email-help"&gt;<br>
+                                                &lt;div id="email-help"&gt;Masukkan email yang valid&lt;/div&gt;
+                                            </code>
+                                        </div>
+                                        <p class="text-gray-300 text-sm">
+                                            ARIA attributes membuat website accessible untuk screen readers dan assistive technologies.
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-dark-surface/30 rounded-lg p-4">
+                                        <h5 class="text-yellow-300 font-semibold mb-2">🌐 Meta Tags & SEO</h5>
+                                        <div class="bg-black/40 rounded p-3 mb-2">
+                                            <code class="text-green-300 text-sm">
+                                                &lt;meta name="description" content="Deskripsi halaman"&gt;<br>
+                                                &lt;meta name="keywords" content="html, css, javascript"&gt;<br>
+                                                &lt;meta property="og:title" content="Judul Social Media"&gt;<br>
+                                                &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;<br>
+                                                &lt;link rel="canonical" href="https://example.com/page"&gt;
+                                            </code>
+                                        </div>
+                                        <p class="text-gray-300 text-sm">
+                                            Meta tags penting untuk SEO, social media sharing, dan responsive design.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-orange-300 font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-code-branch mr-2"></i>
+                                    HTML5 Features
+                                </h4>
+
+                                <div class="space-y-4">
+                                    <div class="bg-dark-surface/30 rounded-lg p-4">
+                                        <h5 class="text-yellow-300 font-semibold mb-2">📊 New Input Types</h5>
+                                        <div class="bg-black/40 rounded p-3 mb-2">
+                                            <code class="text-green-300 text-sm">
+                                                &lt;input type="email" placeholder="Email"&gt;<br>
+                                                &lt;input type="date"&gt;<br>
+                                                &lt;input type="color"&gt;<br>
+                                                &lt;input type="range" min="0" max="100"&gt;<br>
+                                                &lt;input type="search"&gt;<br>
+                                                &lt;input type="tel"&gt;<br>
+                                                &lt;input type="url"&gt;<br>
+                                                &lt;input type="number" min="1" max="10"&gt;
+                                            </code>
+                                        </div>
+                                        <p class="text-gray-300 text-sm">
+                                            HTML5 memperkenalkan input types baru dengan validasi otomatis dan UI yang lebih baik.
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-dark-surface/30 rounded-lg p-4">
+                                        <h5 class="text-yellow-300 font-semibold mb-2">🎥 Media Elements</h5>
+                                        <div class="bg-black/40 rounded p-3 mb-2">
+                                            <code class="text-green-300 text-sm">
+                                                &lt;video controls poster="thumb.jpg"&gt;<br>
+                                                &nbsp;&nbsp;&lt;source src="video.mp4" type="video/mp4"&gt;<br>
+                                                &nbsp;&nbsp;&lt;source src="video.webm" type="video/webm"&gt;<br>
+                                                &lt;/video&gt;<br><br>
+                                                &lt;audio controls&gt;<br>
+                                                &nbsp;&nbsp;&lt;source src="audio.mp3" type="audio/mpeg"&gt;<br>
+                                                &lt;/audio&gt;
+                                            </code>
+                                        </div>
+                                        <p class="text-gray-300 text-sm">
+                                            Video dan audio elements dengan multiple source support untuk browser compatibility.
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-dark-surface/30 rounded-lg p-4">
+                                        <h5 class="text-yellow-300 font-semibold mb-2">📈 Canvas & SVG</h5>
+                                        <div class="bg-black/40 rounded p-3 mb-2">
+                                            <code class="text-green-300 text-sm">
+                                                &lt;canvas id="myCanvas" width="300" height="200"&gt;&lt;/canvas&gt;<br><br>
+                                                &lt;svg width="100" height="100"&gt;<br>
+                                                &nbsp;&nbsp;&lt;circle cx="50" cy="50" r="40" fill="blue"/&gt;<br>
+                                                &lt;/svg&gt;
+                                            </code>
+                                        </div>
+                                        <p class="text-gray-300 text-sm">
+                                            Canvas untuk graphics dinamis dengan JavaScript, SVG untuk vector graphics.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Best Practices -->
+                        <div class="bg-gradient-to-r from-orange-500/5 to-red-500/5 rounded-xl p-6 border border-orange-500/10">
+                            <h4 class="text-orange-300 font-bold text-lg mb-4 flex items-center">
+                                <i class="fas fa-star mr-2"></i>
+                                HTML Best Practices
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="text-yellow-300 font-semibold mb-2">✅ Do's</h5>
+                                    <ul class="text-gray-300 text-sm space-y-1">
+                                        <li>• Gunakan semantic HTML5 elements</li>
+                                        <li>• Selalu include alt text pada images</li>
+                                        <li>• Gunakan proper heading hierarchy (h1 → h2 → h3)</li>
+                                        <li>• Validate HTML dengan W3C validator</li>
+                                        <li>• Gunakan meaningful class dan ID names</li>
+                                        <li>• Include viewport meta tag untuk mobile</li>
+                                        <li>• Gunakan ARIA attributes untuk accessibility</li>
+                                        <li>• Optimize images dengan proper formats</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="text-red-300 font-semibold mb-2">❌ Don'ts</h5>
+                                    <ul class="text-gray-300 text-sm space-y-1">
+                                        <li>• Jangan gunakan &lt;br&gt; untuk spacing</li>
+                                        <li>• Hindari inline styles (gunakan CSS)</li>
+                                        <li>• Jangan skip heading levels</li>
+                                        <li>• Hindari deprecated tags (&lt;font&gt;, &lt;center&gt;)</li>
+                                        <li>• Jangan gunakan table untuk layout</li>
+                                        <li>• Hindari terlalu banyak nested divs</li>
+                                        <li>• Jangan lupa close tags</li>
+                                        <li>• Hindari menggunakan &lt;b&gt; dan &lt;i&gt; untuk styling</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CSS Introduction -->
+                <div class="mb-16">
+                    <div class="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 backdrop-blur-lg rounded-2xl p-8 border border-blue-500/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fab fa-css3-alt text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-blue-300">CSS (Cascading Style Sheets)</h3>
+                        </div>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                                    CSS adalah bahasa yang digunakan untuk mengatur tampilan dan gaya dari halaman HTML. Dengan CSS, Anda dapat mengubah warna, font, ukuran, posisi, dan animasi elemen-elemen HTML. CSS membuat website terlihat menarik dan profesional.
+                                </p>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-dark-surface/50 rounded-lg p-4 border border-blue-500/20">
+                                        <h4 class="text-blue-300 font-semibold mb-2">🎨 Struktur CSS:</h4>
+                                        <code class="text-green-300 text-sm">
+                                            selector {<br>
+                                            &nbsp;&nbsp;property: value;<br>
+                                            &nbsp;&nbsp;property: value;<br>
+                                            }
+                                        </code>
+                                    </div>
+                                    
+                                    <div class="bg-dark-surface/50 rounded-lg p-4 border border-blue-500/20">
+                                        <h4 class="text-blue-300 font-semibold mb-2">🔧 Properti Penting:</h4>
+                                        <ul class="text-gray-300 space-y-1 text-sm">
+                                            <li><code class="text-blue-300">color</code> - Warna teks</li>
+                                            <li><code class="text-blue-300">background-color</code> - Warna latar</li>
+                                            <li><code class="text-blue-300">font-size</code> - Ukuran font</li>
+                                            <li><code class="text-blue-300">margin</code> - Jarak luar</li>
+                                            <li><code class="text-blue-300">padding</code> - Jarak dalam</li>
+                                            <li><code class="text-blue-300">border</code> - Garis tepi</li>
+                                            <li><code class="text-blue-300">display</code> - Tipe tampilan</li>
+                                            <li><code class="text-blue-300">flexbox/grid</code> - Layout modern</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-blue-300 font-semibold mb-4">💡 Contoh Praktis:</h4>
+                                <div class="bg-black/40 rounded-lg p-4 border border-gray-600">
+                                    <code class="text-green-300 text-sm">
+                                        h1 {<br>
+                                        &nbsp;&nbsp;color: #3b82f6;<br>
+                                        &nbsp;&nbsp;font-size: 2rem;<br>
+                                        &nbsp;&nbsp;text-align: center;<br>
+                                        }<br><br>
+                                        .button {<br>
+                                        &nbsp;&nbsp;background: linear-gradient(45deg, #blue, #purple);<br>
+                                        &nbsp;&nbsp;padding: 10px 20px;<br>
+                                        &nbsp;&nbsp;border-radius: 5px;<br>
+                                        &nbsp;&nbsp;transition: all 0.3s;<br>
+                                        }
+                                    </code>
+                                </div>
+                                
+                                <div class="mt-4 bg-dark-surface/30 rounded-lg p-4">
+                                    <h5 class="text-yellow-300 font-semibold mb-2">🎯 Fungsi Utama:</h5>
+                                    <ul class="text-gray-300 text-sm space-y-1">
+                                        <li>• Mengatur tampilan visual website</li>
+                                        <li>• Membuat layout yang responsif</li>
+                                        <li>• Menambahkan animasi dan transisi</li>
+                                        <li>• Mengatur typography dan spacing</li>
+                                        <li>• Membuat tema dark/light mode</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JavaScript Introduction -->
+                <div class="mb-16">
+                    <div class="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 backdrop-blur-lg rounded-2xl p-8 border border-yellow-500/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fab fa-js-square text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-yellow-300">JavaScript</h3>
+                        </div>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                                    JavaScript adalah bahasa pemrograman yang membuat website menjadi interaktif dan dinamis. Dengan JavaScript, Anda dapat menangani klik tombol, validasi form, animasi, komunikasi dengan server, dan banyak lagi. JavaScript berjalan di browser pengguna.
+                                </p>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-dark-surface/50 rounded-lg p-4 border border-yellow-500/20">
+                                        <h4 class="text-yellow-300 font-semibold mb-2">⚡ Konsep Dasar:</h4>
+                                        <ul class="text-gray-300 space-y-1 text-sm">
+                                            <li><code class="text-blue-300">Variables</code> - Menyimpan data (let, const, var)</li>
+                                            <li><code class="text-blue-300">Functions</code> - Blok kode yang dapat dipanggil</li>
+                                            <li><code class="text-blue-300">Events</code> - Menangani interaksi pengguna</li>
+                                            <li><code class="text-blue-300">DOM</code> - Manipulasi elemen HTML</li>
+                                            <li><code class="text-blue-300">Arrays</code> - Koleksi data</li>
+                                            <li><code class="text-blue-300">Objects</code> - Struktur data kompleks</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-dark-surface/50 rounded-lg p-4 border border-yellow-500/20">
+                                        <h4 class="text-yellow-300 font-semibold mb-2">🔧 Method Penting:</h4>
+                                        <ul class="text-gray-300 space-y-1 text-sm">
+                                            <li><code class="text-blue-300">addEventListener()</code> - Menangani event</li>
+                                            <li><code class="text-blue-300">querySelector()</code> - Memilih elemen</li>
+                                            <li><code class="text-blue-300">innerHTML</code> - Mengubah konten</li>
+                                            <li><code class="text-blue-300">map()</code> - Transformasi array</li>
+                                            <li><code class="text-blue-300">filter()</code> - Filter data</li>
+                                            <li><code class="text-blue-300">fetch()</code> - Request ke server</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-yellow-300 font-semibold mb-4">💡 Contoh Praktis:</h4>
+                                <div class="bg-black/40 rounded-lg p-4 border border-gray-600">
+                                    <code class="text-green-300 text-sm">
+                                        // Variabel dan fungsi<br>
+                                        let counter = 0;<br>
+                                        function increment() {<br>
+                                        &nbsp;&nbsp;counter++;<br>
+                                        &nbsp;&nbsp;document.getElementById('count').textContent = counter;<br>
+                                        }<br><br>
+                                        // Event listener<br>
+                                        document.getElementById('btn').addEventListener('click', increment);
+                                    </code>
+                                </div>
+                                
+                                <div class="mt-4 bg-dark-surface/30 rounded-lg p-4">
+                                    <h5 class="text-yellow-300 font-semibold mb-2">🎯 Fungsi Utama:</h5>
+                                    <ul class="text-gray-300 text-sm space-y-1">
+                                        <li>• Membuat website interaktif</li>
+                                        <li>• Menangani form dan validasi</li>
+                                        <li>• Membuat animasi dan efek</li>
+                                        <li>• Komunikasi dengan API</li>
+                                        <li>• Manipulasi DOM secara dinamis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Reference -->
+                <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 backdrop-blur-lg rounded-2xl p-8 border border-purple-500/20">
+                    <h3 class="text-3xl font-bold text-purple-300 mb-6 text-center">📚 Quick Reference Guide</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- HTML Quick Reference -->
+                        <div class="bg-dark-surface/50 rounded-xl p-6 border border-orange-500/20">
+                            <h4 class="text-orange-300 font-bold text-lg mb-4 flex items-center">
+                                <i class="fab fa-html5 mr-2"></i>
+                                HTML Cheat Sheet
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Heading:</span>
+                                    <code class="text-blue-300">&lt;h1&gt;&lt;/h1&gt;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Paragraf:</span>
+                                    <code class="text-blue-300">&lt;p&gt;&lt;/p&gt;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Link:</span>
+                                    <code class="text-blue-300">&lt;a href=""&gt;&lt;/a&gt;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Gambar:</span>
+                                    <code class="text-blue-300">&lt;img src="" alt=""&gt;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Container:</span>
+                                    <code class="text-blue-300">&lt;div&gt;&lt;/div&gt;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Tombol:</span>
+                                    <code class="text-blue-300">&lt;button&gt;&lt;/button&gt;</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CSS Quick Reference -->
+                        <div class="bg-dark-surface/50 rounded-xl p-6 border border-blue-500/20">
+                            <h4 class="text-blue-300 font-bold text-lg mb-4 flex items-center">
+                                <i class="fab fa-css3-alt mr-2"></i>
+                                CSS Cheat Sheet
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Warna:</span>
+                                    <code class="text-blue-300">color: #fff;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Font:</span>
+                                    <code class="text-blue-300">font-size: 16px;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Margin:</span>
+                                    <code class="text-blue-300">margin: 10px;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Padding:</span>
+                                    <code class="text-blue-300">padding: 10px;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Border:</span>
+                                    <code class="text-blue-300">border: 1px solid;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Flexbox:</span>
+                                    <code class="text-blue-300">display: flex;</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- JavaScript Quick Reference -->
+                        <div class="bg-dark-surface/50 rounded-xl p-6 border border-yellow-500/20">
+                            <h4 class="text-yellow-300 font-bold text-lg mb-4 flex items-center">
+                                <i class="fab fa-js-square mr-2"></i>
+                                JS Cheat Sheet
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Variabel:</span>
+                                    <code class="text-blue-300">let x = 5;</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Fungsi:</span>
+                                    <code class="text-blue-300">function() {}</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Event:</span>
+                                    <code class="text-blue-300">addEventListener()</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">DOM:</span>
+                                    <code class="text-blue-300">querySelector()</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Array:</span>
+                                    <code class="text-blue-300">map(), filter()</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Console:</span>
+                                    <code class="text-blue-300">console.log()</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground Section -->
+        <section id="playground" class="py-20 bg-dark-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                        <span class="bg-gradient-to-r from-tech-blue to-tech-purple bg-clip-text text-transparent">
+                            Interactive Playground
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Praktikkan kode secara langsung dengan editor yang canggih. Coba berbagai teknologi dan lihat hasilnya secara real-time.
+                    </p>
+                </div>
+
+                <!-- Playground Container -->
+                <div class="bg-dark-card/50 backdrop-blur-lg rounded-2xl border border-gray-700 overflow-hidden">
+                    
+                    <!-- Playground Header -->
+                    <div class="bg-dark-surface/50 px-6 py-4 border-b border-gray-700">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <span class="text-sm text-gray-300 font-mono">playground.tsx</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <button id="run-code" class="px-4 py-2 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-tech-emerald/25 transition-all duration-300">
+                                    <i class="fas fa-play mr-2"></i>
+                                    Run Code
+                                </button>
+                                <button id="clear-code" class="px-4 py-2 border border-gray-600 rounded-lg font-semibold text-gray-300 hover:bg-gray-700 transition-all duration-300">
+                                    <i class="fas fa-trash mr-2"></i>
+                                    Clear
+                                </button>
+                                <button id="save-code" class="px-4 py-2 border border-tech-blue/50 rounded-lg font-semibold text-tech-blue hover:bg-tech-blue/10 transition-all duration-300">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editor Tabs -->
+                    <div class="flex border-b border-gray-700">
+                        <button class="tab-btn active px-6 py-3 text-sm font-semibold text-tech-blue border-b-2 border-tech-blue bg-dark-surface/30" data-tab="html">
+                            <i class="fab fa-html5 mr-2"></i>
+                            HTML
+                        </button>
+                        <button class="tab-btn px-6 py-3 text-sm font-semibold text-gray-400 hover:text-tech-blue transition-colors duration-300" data-tab="css">
+                            <i class="fab fa-css3-alt mr-2"></i>
+                            CSS
+                        </button>
+                        <button class="tab-btn px-6 py-3 text-sm font-semibold text-gray-400 hover:text-tech-blue transition-colors duration-300" data-tab="js">
+                            <i class="fab fa-js-square mr-2"></i>
+                            JavaScript
+                        </button>
+                    </div>
+
+                    <!-- Editor and Preview -->
+                    <div class="grid lg:grid-cols-2 gap-0">
+                        
+                        <!-- Editor Panel -->
+                        <div class="bg-dark-surface/30">
+                            <div class="editor-content h-96">
+                                <!-- HTML Editor -->
+                                <div class="editor-pane active h-full" id="html-editor">
+                                    <textarea id="html-code" class="w-full h-full bg-transparent text-white font-mono text-sm p-6 resize-none outline-none" placeholder="Masukkan kode HTML di sini...">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Belajar HTML Dasar&lt;/title&gt;
+    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen"&gt;
+    &lt;div class="container mx-auto px-4 py-8"&gt;
+        &lt;!-- Header Section --&gt;
+        &lt;header class="text-center mb-8"&gt;
+            &lt;h1 class="text-4xl font-bold text-white mb-4"&gt;
+                🎓 Belajar HTML Dasar
+            &lt;/h1&gt;
+            &lt;p class="text-blue-200 text-lg"&gt;
+                Pelajari struktur dasar HTML dengan contoh interaktif
+            &lt;/p&gt;
+        &lt;/header&gt;
+        
+        &lt;!-- Lesson 1: Struktur Dasar --&gt;
+        &lt;section class="bg-white/10 backdrop-blur-lg rounded-xl p-6 mb-6"&gt;
+            &lt;h2 class="text-2xl font-semibold text-blue-300 mb-4"&gt;
+                📝 Lesson 1: Struktur Dasar HTML
+            &lt;/h2&gt;
+            &lt;p class="text-white mb-4"&gt;
+                HTML menggunakan tag untuk mendefinisikan struktur konten. Setiap halaman HTML memiliki struktur dasar:
+            &lt;/p&gt;
+            &lt;div class="bg-black/30 rounded-lg p-4 mb-4"&gt;
+                &lt;code class="text-green-300"&gt;
+                    &lt;!DOCTYPE html&gt; &lt;!-- Deklarasi dokumen --&gt;<br&gt;
+                    &lt;html&gt; &lt;!-- Root element --&gt;<br&gt;
+                    &lt;head&gt; &lt;!-- Informasi meta --&gt;<br&gt;
+                    &lt;body&gt; &lt;!-- Konten utama --&gt;<br&gt;
+                &lt;/code&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        
+        &lt;!-- Lesson 2: Heading dan Paragraf --&gt;
+        &lt;section class="bg-white/10 backdrop-blur-lg rounded-xl p-6 mb-6"&gt;
+            &lt;h2 class="text-2xl font-semibold text-green-300 mb-4"&gt;
+                📚 Lesson 2: Heading dan Paragraf
+            &lt;/h2&gt;
+            &lt;p class="text-white mb-4"&gt;
+                Gunakan heading (h1-h6) untuk judul dan p untuk paragraf:
+            &lt;/p&gt;
+            
+            &lt;!-- Contoh Heading --&gt;
+            &lt;div class="mb-4"&gt;
+                &lt;h1 class="text-3xl font-bold text-yellow-300 mb-2"&gt;Heading 1 (Terbesar)&lt;/h1&gt;
+                &lt;h2 class="text-2xl font-bold text-yellow-300 mb-2"&gt;Heading 2&lt;/h2&gt;
+                &lt;h3 class="text-xl font-bold text-yellow-300 mb-2"&gt;Heading 3&lt;/h3&gt;
+                &lt;p class="text-white"&gt;
+                    Ini adalah contoh paragraf. Paragraf digunakan untuk menampilkan teks dalam bentuk blok yang mudah dibaca.
+                &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        
+        &lt;!-- Lesson 3: List dan Link --&gt;
+        &lt;section class="bg-white/10 backdrop-blur-lg rounded-xl p-6 mb-6"&gt;
+            &lt;h2 class="text-2xl font-semibold text-purple-300 mb-4"&gt;
+                🔗 Lesson 3: List dan Link
+            &lt;/h2&gt;
+            
+            &lt;div class="grid md:grid-cols-2 gap-6"&gt;
+                &lt;div&gt;
+                    &lt;h3 class="text-lg font-semibold text-white mb-2"&gt;Unordered List (ul):&lt;/h3&gt;
+                    &lt;ul class="text-white list-disc list-inside space-y-1"&gt;
+                        &lt;li&gt;Item pertama&lt;/li&gt;
+                        &lt;li&gt;Item kedua&lt;/li&gt;
+                        &lt;li&gt;Item ketiga&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+                
+                &lt;div&gt;
+                    &lt;h3 class="text-lg font-semibold text-white mb-2"&gt;Ordered List (ol):&lt;/h3&gt;
+                    &lt;ol class="text-white list-decimal list-inside space-y-1"&gt;
+                        &lt;li&gt;Langkah pertama&lt;/li&gt;
+                        &lt;li&gt;Langkah kedua&lt;/li&gt;
+                        &lt;li&gt;Langkah ketiga&lt;/li&gt;
+                    &lt;/ol&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            
+            &lt;div class="mt-4"&gt;
+                &lt;h3 class="text-lg font-semibold text-white mb-2"&gt;Link (a):&lt;/h3&gt;
+                &lt;a href="#" class="text-blue-300 hover:text-blue-200 underline"&gt;
+                    Ini adalah contoh link yang dapat diklik
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        
+        &lt;!-- Lesson 4: Form dan Input --&gt;
+        &lt;section class="bg-white/10 backdrop-blur-lg rounded-xl p-6 mb-6"&gt;
+            &lt;h2 class="text-2xl font-semibold text-orange-300 mb-4"&gt;
+                📝 Lesson 4: Form dan Input
+            &lt;/h2&gt;
+            &lt;p class="text-white mb-4"&gt;
+                Form digunakan untuk mengumpulkan input dari pengguna:
+            &lt;/p&gt;
+            
+            &lt;form class="space-y-4"&gt;
+                &lt;div&gt;
+                    &lt;label class="block text-white mb-2"&gt;Nama Lengkap:&lt;/label&gt;
+                    &lt;input type="text" placeholder="Masukkan nama Anda" 
+                           class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:border-blue-400 focus:outline-none"&gt;
+                &lt;/div&gt;
+                
+                &lt;div&gt;
+                    &lt;label class="block text-white mb-2"&gt;Email:&lt;/label&gt;
+                    &lt;input type="email" placeholder="contoh@email.com" 
+                           class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:border-blue-400 focus:outline-none"&gt;
+                &lt;/div&gt;
+                
+                &lt;div&gt;
+                    &lt;label class="block text-white mb-2"&gt;Pesan:&lt;/label&gt;
+                    &lt;textarea placeholder="Tulis pesan Anda di sini..." rows="3"
+                              class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:border-blue-400 focus:outline-none resize-none"&gt;&lt;/textarea&gt;
+                &lt;/div&gt;
+                
+                &lt;button type="submit" 
+                        class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition-all duration-300"&gt;
+                    Kirim Form
+                &lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+        
+        &lt;!-- Interactive Demo --&gt;
+        &lt;section class="bg-white/10 backdrop-blur-lg rounded-xl p-6"&gt;
+            &lt;h2 class="text-2xl font-semibold text-cyan-300 mb-4"&gt;
+                🎮 Demo Interaktif
+            &lt;/h2&gt;
+            &lt;p class="text-white mb-4"&gt;
+                Coba interaksi dengan elemen HTML di bawah ini:
+            &lt;/p&gt;
+            
+            &lt;div class="grid md:grid-cols-2 gap-6"&gt;
+                &lt;div class="text-center"&gt;
+                    &lt;button id="demo-btn" class="bg-gradient-to-r from-green-500 to-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 mb-4"&gt;
+                        Klik Saya! 🎯
+                    &lt;/button&gt;
+                    &lt;p id="demo-result" class="text-white"&gt;Hasil akan muncul di sini...&lt;/p&gt;
+                &lt;/div&gt;
+                
+                &lt;div class="text-center"&gt;
+                    &lt;h3 class="text-lg font-semibold text-white mb-2"&gt;Counter&lt;/h3&gt;
+                    &lt;div id="counter" class="text-4xl font-bold text-white mb-4"&gt;0&lt;/div&gt;
+                    &lt;div class="space-x-2"&gt;
+                        &lt;button id="increment" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors"&gt;+&lt;/button&gt;
+                        &lt;button id="decrement" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors"&gt;-&lt;/button&gt;
+                        &lt;button id="reset" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors"&gt;Reset&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            
+            &lt;div id="output" class="mt-6 bg-black/20 backdrop-blur-lg rounded-xl p-4 border border-white/20"&gt;
+                &lt;h3 class="text-xl font-semibold text-yellow-300 mb-2"&gt;Output&lt;/h3&gt;
+                &lt;p class="text-white"&gt;Interaksi akan muncul di sini...&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                                </div>
+                                
+                                <!-- CSS Editor -->
+                                <div class="editor-pane h-full hidden" id="css-editor">
+                                    <textarea id="css-code" class="w-full h-full bg-transparent text-white font-mono text-sm p-6 resize-none outline-none" placeholder="Masukkan kode CSS di sini...">/* ===== BELAJAR CSS DASAR ===== */
+
+/* Lesson 1: Selektor CSS */
+/* Selektor elemen */
+h1 {
+    color: #3b82f6;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    color: #10b981;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+h3 {
+    color: #f59e0b;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+}
+
+/* Selektor class */
+.text-highlight {
+    background: linear-gradient(45deg, #fbbf24, #f59e0b);
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.375rem;
+    color: white;
+    font-weight: 600;
+}
+
+.code-example {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+
+/* Selektor ID */
+#main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+#demo-section {
+    background: rgba(59, 130, 246, 0.1);
+    border: 2px dashed #3b82f6;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+/* Lesson 2: Box Model */
+.box-model-demo {
+    width: 200px;
+    height: 100px;
+    padding: 20px;
+    border: 5px solid #ef4444;
+    margin: 20px;
+    background: #fef3c7;
+    border-radius: 0.5rem;
+}
+
+/* Margin dan Padding */
+.margin-demo {
+    margin: 1rem 2rem 1rem 2rem; /* top right bottom left */
+    padding: 1rem;
+    background: #dbeafe;
+    border-radius: 0.5rem;
+}
+
+/* Lesson 3: Layout dengan Flexbox */
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f3f4f6;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+.flex-item {
+    flex: 1;
+    padding: 1rem;
+    background: #3b82f6;
+    color: white;
+    border-radius: 0.375rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Flexbox properties */
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    background: #ecfdf5;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #fef3c7;
+    border-radius: 0.5rem;
+}
+
+.flex-wrap-item {
+    background: #f59e0b;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-weight: 500;
+}
+
+/* Lesson 4: Grid Layout */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 1rem;
+    padding: 1rem;
+    background: #f0f9ff;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+.grid-item {
+    background: #0ea5e9;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.375rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Grid areas */
+.grid-layout {
+    display: grid;
+    grid-template-areas: 
+        "header header header"
+        "sidebar main aside"
+        "footer footer footer";
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-rows: 80px 1fr 60px;
+    gap: 1rem;
+    height: 400px;
+    margin: 1rem 0;
+}
+
+.grid-header { grid-area: header; background: #ef4444; }
+.grid-sidebar { grid-area: sidebar; background: #10b981; }
+.grid-main { grid-area: main; background: #3b82f6; }
+.grid-aside { grid-area: aside; background: #8b5cf6; }
+.grid-footer { grid-area: footer; background: #6b7280; }
+
+.grid-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    border-radius: 0.375rem;
+}
+
+/* Lesson 5: Responsive Design */
+.responsive-demo {
+    background: #fef3c7;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+/* Mobile First Approach */
+@media (max-width: 768px) {
+    .responsive-demo {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .flex-container {
+        flex-direction: column;
+    }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Lesson 6: Animasi dan Transisi */
+.transition-demo {
+    background: #3b82f6;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 1rem 0;
+    display: inline-block;
+}
+
+.transition-demo:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+/* Keyframe Animation */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in {
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Lesson 7: Pseudo-classes dan Pseudo-elements */
+.pseudo-demo {
+    background: #f3f4f6;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+.pseudo-demo p:first-child {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.pseudo-demo p:last-child {
+    color: #10b981;
+    font-weight: bold;
+}
+
+.pseudo-demo p:nth-child(2) {
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+/* Pseudo-elements */
+.pseudo-demo::before {
+    content: "📝 ";
+    font-size: 1.2rem;
+}
+
+.pseudo-demo::after {
+    content: " ✨";
+    font-size: 1.2rem;
+}
+
+/* Lesson 8: Custom Properties (CSS Variables) */
+:root {
+    --primary-color: #3b82f6;
+    --secondary-color: #10b981;
+    --accent-color: #f59e0b;
+    --text-color: #1f2937;
+    --bg-color: #f9fafb;
+    --border-radius: 0.5rem;
+    --spacing: 1rem;
+}
+
+.variables-demo {
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding: var(--spacing);
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-color);
+    margin: var(--spacing) 0;
+}
+
+/* Lesson 9: Advanced Selectors */
+/* Descendant selector */
+.advanced-demo .nested-element {
+    color: #8b5cf6;
+    font-weight: 600;
+}
+
+/* Child selector */
+.advanced-demo > .direct-child {
+    background: #fef3c7;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+/* Adjacent sibling */
+.advanced-demo + .sibling-element {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #ecfdf5;
+    border-radius: 0.5rem;
+}
+
+/* Attribute selector */
+input[type="text"] {
+    border: 2px solid #3b82f6;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+}
+
+input[type="email"] {
+    border: 2px solid #10b981;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+}
+
+/* Lesson 10: CSS Functions */
+.functions-demo {
+    width: calc(100% - 2rem);
+    height: calc(100vh - 200px);
+    background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1rem, 2vw, 2rem);
+    font-weight: bold;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-8 { margin-bottom: 2rem; }
+
+.p-2 { padding: 0.5rem; }
+.p-4 { padding: 1rem; }
+.p-8 { padding: 2rem; }
+
+.rounded { border-radius: 0.25rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+
+.shadow { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.shadow-lg { box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); }
+.shadow-xl { box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1); }</textarea>
+                                </div>
+                                
+                                <!-- JavaScript Editor -->
+                                <div class="editor-pane h-full hidden" id="js-editor">
+                                    <textarea id="js-code" class="w-full h-full bg-transparent text-white font-mono text-sm p-6 resize-none outline-none" placeholder="Masukkan kode JavaScript di sini...">// ===== BELAJAR JAVASCRIPT DASAR =====
+
+// Lesson 1: Variabel dan Tipe Data
+console.log('🎓 Lesson 1: Variabel dan Tipe Data');
+
+// Deklarasi variabel dengan let, const, dan var
+let nama = 'TechDev Student';        // String
+const umur = 20;                     // Number
+var isActive = true;                 // Boolean
+
+// Array dan Object
+let hobbies = ['coding', 'gaming', 'reading'];  // Array
+let user = {                         // Object
+    name: nama,
+    age: umur,
+    hobbies: hobbies,
+    isActive: isActive
+};
+
+console.log('Nama:', nama);
+console.log('Umur:', umur);
+console.log('Hobbies:', hobbies);
+console.log('User object:', user);
+
+// Lesson 2: Fungsi dan Arrow Functions
+console.log('\n📚 Lesson 2: Fungsi dan Arrow Functions');
+
+// Function declaration
+function greetUser(name) {
+    return `Halo, ${name}! Selamat belajar JavaScript!`;
+}
+
+// Function expression
+const calculateArea = function(width, height) {
+    return width * height;
+};
+
+// Arrow function
+const addNumbers = (a, b) => a + b;
+
+// Arrow function dengan multiple statements
+const processUser = (user) => {
+    const processedUser = {
+        ...user,
+        fullName: `${user.name} (${user.age} tahun)`,
+        hobbyCount: user.hobbies.length
+    };
+    return processedUser;
+};
+
+console.log(greetUser('Alice'));
+console.log('Area:', calculateArea(10, 5));
+console.log('Sum:', addNumbers(15, 25));
+console.log('Processed user:', processUser(user));
+
+// Lesson 3: Array Methods
+console.log('\n🔧 Lesson 3: Array Methods');
+
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const fruits = ['apple', 'banana', 'orange', 'grape'];
+
+// Map - transform setiap elemen
+const doubled = numbers.map(n => n * 2);
+console.log('Doubled numbers:', doubled);
+
+// Filter - ambil elemen yang memenuhi kondisi
+const evens = numbers.filter(n => n % 2 === 0);
+console.log('Even numbers:', evens);
+
+// Reduce - gabungkan semua elemen
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+console.log('Sum of all numbers:', sum);
+
+// Find - cari elemen pertama yang memenuhi kondisi
+const found = numbers.find(n => n > 5);
+console.log('First number > 5:', found);
+
+// Some/Every - cek kondisi
+const hasEven = numbers.some(n => n % 2 === 0);
+const allPositive = numbers.every(n => n > 0);
+console.log('Has even numbers:', hasEven);
+console.log('All positive:', allPositive);
+
+// ForEach - iterasi tanpa return
+fruits.forEach((fruit, index) => {
+    console.log(`${index + 1}. ${fruit}`);
+});
+
+// Lesson 4: DOM Manipulation
+console.log('\n🎯 Lesson 4: DOM Manipulation');
+
+// Element references
+const demoBtn = document.getElementById('demo-btn');
+const counter = document.getElementById('counter');
+const incrementBtn = document.getElementById('increment');
+const decrementBtn = document.getElementById('decrement');
+const resetBtn = document.getElementById('reset');
+const output = document.getElementById('output');
+const demoResult = document.getElementById('demo-result');
+
+let count = 0;
+
+// Demo button functionality
+if (demoBtn) {
+    demoBtn.addEventListener('click', function() {
+        const messages = [
+            '🚀 Awesome! You clicked the button!',
+            '💡 Great job! Keep learning!',
+            '🎯 Perfect! You\'re doing great!',
+            '⭐ Excellent! You\'re mastering this!',
+            '🔥 Fantastic! You\'re on fire!',
+            '🎉 JavaScript is working perfectly!',
+            '💪 You\'re becoming a coding master!',
+            '🌟 Keep up the amazing work!'
+        ];
+        
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        
+        if (demoResult) {
+            demoResult.textContent = randomMessage;
+            demoResult.style.color = '#10b981';
+            demoResult.style.fontWeight = 'bold';
+        }
+        
+        if (output) {
+            output.innerHTML = `
+                <h3 class="text-xl font-semibold text-yellow-300 mb-2">Demo Result</h3>
+                <p class="text-white text-lg">${randomMessage}</p>
+                <p class="text-gray-300 text-sm mt-2">Clicked at: ${new Date().toLocaleTimeString()}</p>
+            `;
+        }
+        
+        // Add animation effect
+        if (output) {
+            output.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                output.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        // Change button color temporarily
+        const originalBg = demoBtn.style.background;
+        demoBtn.style.background = 'linear-gradient(to right, #10b981, #06b6d4)';
+        setTimeout(() => {
+            demoBtn.style.background = originalBg;
+        }, 1000);
+    });
+}
+
+// Counter functionality
+if (incrementBtn) {
+    incrementBtn.addEventListener('click', function() {
+        count++;
+        if (counter) {
+            counter.textContent = count;
+            counter.style.color = '#10b981';
+            
+            setTimeout(() => {
+                counter.style.color = 'white';
+            }, 300);
+        }
+        
+        updateOutput(`Counter incremented to: ${count}`);
+    });
+}
+
+if (decrementBtn) {
+    decrementBtn.addEventListener('click', function() {
+        if (count > 0) {
+            count--;
+            if (counter) {
+                counter.textContent = count;
+                counter.style.color = '#ef4444';
+                
+                setTimeout(() => {
+                    counter.style.color = 'white';
+                }, 300);
+            }
+            
+            updateOutput(`Counter decremented to: ${count}`);
+        } else {
+            updateOutput('Counter cannot go below 0!');
+        }
+    });
+}
+
+if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+        count = 0;
+        if (counter) {
+            counter.textContent = count;
+            counter.style.color = '#f59e0b';
+            
+            setTimeout(() => {
+                counter.style.color = 'white';
+            }, 300);
+        }
+        
+        updateOutput('Counter reset to 0!');
+    });
+}
+
+// Update output function
+function updateOutput(message) {
+    if (output) {
+        output.innerHTML = `
+            <h3 class="text-xl font-semibold text-yellow-300 mb-2">Counter Update</h3>
+            <p class="text-white">${message}</p>
+            <p class="text-gray-300 text-sm mt-2">Updated at: ${new Date().toLocaleTimeString()}</p>
+        `;
+    }
+}
+
+// Lesson 5: Event Handling
+console.log('\n🎮 Lesson 5: Event Handling');
+
+// Add hover effects to buttons
+const buttons = [demoBtn, incrementBtn, decrementBtn, resetBtn].filter(Boolean);
+buttons.forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px) scale(1.05)';
+        this.style.transition = 'all 0.3s ease';
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+    });
+});
+
+// Lesson 6: Async JavaScript
+console.log('\n⏰ Lesson 6: Async JavaScript');
+
+// Promise example
+const fetchUserData = () => {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const userData = {
+                id: 1,
+                name: 'John Doe',
+                email: 'john@example.com',
+                joinDate: new Date().toISOString()
+            };
+            resolve(userData);
+        }, 1000);
+    });
+};
+
+// Async/Await example
+async function loadUserData() {
+    try {
+        console.log('Loading user data...');
+        const userData = await fetchUserData();
+        console.log('User data loaded:', userData);
+        return userData;
+    } catch (error) {
+        console.error('Error loading user data:', error);
+    }
+}
+
+// Call async function
+loadUserData();
+
+// Lesson 7: Local Storage
+console.log('\n💾 Lesson 7: Local Storage');
+
+// Save data to localStorage
+const saveData = (key, data) => {
+    try {
+        localStorage.setItem(key, JSON.stringify(data));
+        console.log(`Data saved to localStorage with key: ${key}`);
+    } catch (error) {
+        console.error('Error saving to localStorage:', error);
+    }
+};
+
+// Load data from localStorage
+const loadData = (key) => {
+    try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : null;
+    } catch (error) {
+        console.error('Error loading from localStorage:', error);
+        return null;
+    }
+};
+
+// Example usage
+const userSettings = {
+    theme: 'dark',
+    language: 'id',
+    notifications: true
+};
+
+saveData('userSettings', userSettings);
+const loadedSettings = loadData('userSettings');
+console.log('Loaded settings:', loadedSettings);
+
+// Lesson 8: Error Handling
+console.log('\n⚠️ Lesson 8: Error Handling');
+
+// Try-catch example
+function divideNumbers(a, b) {
+    try {
+        if (b === 0) {
+            throw new Error('Division by zero is not allowed');
+        }
+        return a / b;
+    } catch (error) {
+        console.error('Error in divideNumbers:', error.message);
+        return null;
+    }
+}
+
+console.log('10 / 2 =', divideNumbers(10, 2));
+console.log('10 / 0 =', divideNumbers(10, 0));
+
+// Lesson 9: Classes dan Objects
+console.log('\n🏗️ Lesson 9: Classes dan Objects');
+
+class Student {
+    constructor(name, age, course) {
+        this.name = name;
+        this.age = age;
+        this.course = course;
+        this.progress = 0;
+    }
+    
+    study(hours) {
+        this.progress += hours * 10;
+        console.log(`${this.name} studied for ${hours} hours. Progress: ${this.progress}%`);
+    }
+    
+    getInfo() {
+        return `${this.name} (${this.age} years old) - ${this.course} - Progress: ${this.progress}%`;
+    }
+}
+
+const student1 = new Student('Alice', 22, 'Web Development');
+const student2 = new Student('Bob', 25, 'JavaScript');
+
+student1.study(2);
+student2.study(3);
+
+console.log(student1.getInfo());
+console.log(student2.getInfo());
+
+// Lesson 10: Modern JavaScript Features
+console.log('\n✨ Lesson 10: Modern JavaScript Features');
+
+// Destructuring
+const { name, age, hobbies: userHobbies } = user;
+console.log('Destructured:', { name, age, userHobbies });
+
+// Spread operator
+const newHobbies = [...hobbies, 'swimming', 'cooking'];
+console.log('New hobbies:', newHobbies);
+
+// Template literals
+const greeting = `Hello, ${name}! You are ${age} years old and have ${hobbies.length} hobbies.`;
+console.log(greeting);
+
+// Default parameters
+function createUser(name = 'Anonymous', age = 18, isActive = true) {
+    return { name, age, isActive };
+}
+
+console.log('Default user:', createUser());
+console.log('Custom user:', createUser('Charlie', 30, false));
+
+// Console logging
+console.log('\n🎉 JavaScript Playground loaded successfully!');
+console.log('💡 Try interacting with the buttons to see JavaScript in action!');
+console.log('📚 All lessons are now available in the console for learning!');</textarea>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Preview Panel -->
+                        <div class="bg-dark-surface/20">
+                            <div class="p-4 border-b border-gray-700">
+                                <h3 class="text-lg font-semibold text-white">
+                                    <i class="fas fa-eye mr-2 text-tech-blue"></i>
+                                    Live Preview
+                                </h3>
+                            </div>
+                            <div class="h-96">
+                                <iframe id="preview-frame" class="w-full h-full border-0 bg-white"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 bg-dark-surface/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                        <span class="bg-gradient-to-r from-tech-blue to-tech-purple bg-clip-text text-transparent">
+                            Featured Projects
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Lihat proyek-proyek menarik yang dibuat oleh komunitas TechDev Academy. Dapatkan inspirasi dan pelajari dari praktik terbaik.
+                    </p>
+                </div>
+
+                <!-- Project Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1 -->
+                    <div class="project-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-700 hover:border-tech-blue/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-tech-blue to-tech-purple relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-tech-emerald/20 text-tech-emerald text-xs font-semibold rounded-full">
+                                    React
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl font-bold text-white">E-Commerce Platform</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Platform e-commerce modern dengan React, TypeScript, dan Stripe integration. Fitur lengkap dengan cart, checkout, dan admin dashboard.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-tech-blue/20 text-tech-blue text-xs rounded">React</span>
+                                <span class="px-2 py-1 bg-tech-purple/20 text-tech-purple text-xs rounded">TypeScript</span>
+                                <span class="px-2 py-1 bg-tech-emerald/20 text-tech-emerald text-xs rounded">Stripe</span>
+                                <span class="px-2 py-1 bg-tech-orange/20 text-tech-orange text-xs rounded">Tailwind</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-tech-blue to-tech-purple rounded-full"></div>
+                                    <span class="text-sm text-gray-400">John Doe</span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-400 hover:text-tech-blue transition-colors duration-300">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="ml-1 text-sm">1.2k</span>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-tech-red transition-colors duration-300">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="ml-1 text-sm">89</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-700 hover:border-tech-purple/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-tech-purple to-tech-cyan relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-tech-blue/20 text-tech-blue text-xs font-semibold rounded-full">
+                                    Next.js
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl font-bold text-white">Social Media App</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Aplikasi sosial media dengan Next.js dan Prisma. Fitur posting, komentar, likes, dan real-time notifications.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-tech-blue/20 text-tech-blue text-xs rounded">Next.js</span>
+                                <span class="px-2 py-1 bg-tech-purple/20 text-tech-purple text-xs rounded">Prisma</span>
+                                <span class="px-2 py-1 bg-tech-emerald/20 text-tech-emerald text-xs rounded">PostgreSQL</span>
+                                <span class="px-2 py-1 bg-tech-orange/20 text-tech-orange text-xs rounded">Socket.io</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-tech-purple to-tech-cyan rounded-full"></div>
+                                    <span class="text-sm text-gray-400">Jane Smith</span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-400 hover:text-tech-blue transition-colors duration-300">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="ml-1 text-sm">2.1k</span>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-tech-red transition-colors duration-300">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="ml-1 text-sm">156</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-700 hover:border-tech-emerald/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-tech-emerald to-tech-blue relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-tech-orange/20 text-tech-orange text-xs font-semibold rounded-full">
+                                    Vue.js
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl font-bold text-white">Task Management</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Aplikasi manajemen tugas dengan Vue 3 dan Composition API. Drag & drop, real-time collaboration, dan analytics dashboard.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-tech-blue/20 text-tech-blue text-xs rounded">Vue.js</span>
+                                <span class="px-2 py-1 bg-tech-purple/20 text-tech-purple text-xs rounded">Pinia</span>
+                                <span class="px-2 py-1 bg-tech-emerald/20 text-tech-emerald text-xs rounded">MongoDB</span>
+                                <span class="px-2 py-1 bg-tech-orange/20 text-tech-orange text-xs rounded">Chart.js</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-tech-emerald to-tech-blue rounded-full"></div>
+                                    <span class="text-sm text-gray-400">Mike Johnson</span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-400 hover:text-tech-blue transition-colors duration-300">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="ml-1 text-sm">856</span>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-tech-red transition-colors duration-300">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="ml-1 text-sm">67</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-700 hover:border-tech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-tech-orange to-tech-red relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-tech-cyan/20 text-tech-cyan text-xs font-semibold rounded-full">
+                                    React Native
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl font-bold text-white">Fitness Tracker</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Aplikasi fitness tracker mobile dengan React Native. GPS tracking, workout plans, dan social features.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-tech-blue/20 text-tech-blue text-xs rounded">React Native</span>
+                                <span class="px-2 py-1 bg-tech-purple/20 text-tech-purple text-xs rounded">Expo</span>
+                                <span class="px-2 py-1 bg-tech-emerald/20 text-tech-emerald text-xs rounded">Firebase</span>
+                                <span class="px-2 py-1 bg-tech-orange/20 text-tech-orange text-xs rounded">Maps</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-tech-orange to-tech-red rounded-full"></div>
+                                    <span class="text-sm text-gray-400">Sarah Wilson</span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-400 hover:text-tech-blue transition-colors duration-300">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="ml-1 text-sm">1.5k</span>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-tech-red transition-colors duration-300">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="ml-1 text-sm">124</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-700 hover:border-tech-cyan/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-tech-cyan to-tech-blue relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-tech-red/20 text-tech-red text-xs font-semibold rounded-full">
+                                    Python
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl font-bold text-white">AI Chatbot</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Chatbot AI dengan Python dan TensorFlow. Natural language processing, sentiment analysis, dan web interface.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-tech-blue/20 text-tech-blue text-xs rounded">Python</span>
+                                <span class="px-2 py-1 bg-tech-purple/20 text-tech-purple text-xs rounded">TensorFlow</span>
+                                <span class="px-2 py-1 bg-tech-emerald/20 text-tech-emerald text-xs rounded">Flask</span>
+                                <span class="px-2 py-1 bg-tech-orange/20 text-tech-orange text-xs rounded">NLTK</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-tech-cyan to-tech-blue rounded-full"></div>
+                                    <span class="text-sm text-gray-400">Alex Chen</span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-400 hover:text-tech-blue transition-colors duration-300">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="ml-1 text-sm">3.2k</span>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-tech-red transition-colors duration-300">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="ml-1 text-sm">245</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card group bg-dark-card/50 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-700 hover:border-tech-red/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-tech-red to-tech-purple relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-tech-emerald/20 text-tech-emerald text-xs font-semibold rounded-full">
+                                    Svelte
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <h3 class="text-xl font-bold text-white">Weather Dashboard</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Dashboard cuaca real-time dengan Svelte dan OpenWeather API. Interactive maps, forecasts, dan alerts.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-tech-blue/20 text-tech-blue text-xs rounded">Svelte</span>
+                                <span class="px-2 py-1 bg-tech-purple/20 text-tech-purple text-xs rounded">D3.js</span>
+                                <span class="px-2 py-1 bg-tech-emerald/20 text-tech-emerald text-xs rounded">API</span>
+                                <span class="px-2 py-1 bg-tech-orange/20 text-tech-orange text-xs rounded">PWA</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-tech-red to-tech-purple rounded-full"></div>
+                                    <span class="text-sm text-gray-400">Emma Davis</span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-400 hover:text-tech-blue transition-colors duration-300">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="ml-1 text-sm">967</span>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-tech-red transition-colors duration-300">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="ml-1 text-sm">78</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="py-20 bg-dark-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                        <span class="bg-gradient-to-r from-tech-blue to-tech-purple bg-clip-text text-transparent">
+                            Join Our Community
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Bergabunglah dengan ribuan developer yang sedang belajar dan berkembang bersama. Dapatkan dukungan, berbagi pengetahuan, dan bangun jaringan profesional.
+                    </p>
+                </div>
+
+                <!-- Community Stats -->
+                <div class="grid md:grid-cols-4 gap-8 mb-16">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-tech-blue to-tech-cyan rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-white mb-2">15K+</div>
+                        <div class="text-gray-400">Active Members</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-tech-purple to-tech-blue rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-comments text-white text-2xl"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-white mb-2">50K+</div>
+                        <div class="text-gray-400">Discussions</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-white mb-2">5K+</div>
+                        <div class="text-gray-400">Code Reviews</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-tech-orange to-tech-red rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-white text-2xl"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-white mb-2">200+</div>
+                        <div class="text-gray-400">Success Stories</div>
+                    </div>
+                </div>
+
+                <!-- Community Features -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Discord -->
+                    <div class="bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-blue/50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fab fa-discord text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Discord Server</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Bergabung dengan komunitas Discord kami untuk diskusi real-time, sharing project, dan networking dengan developer lainnya.
+                        </p>
+                        <button class="w-full px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl font-semibold text-white hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300">
+                            Join Discord
+                        </button>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-purple/50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-r from-gray-700 to-gray-900 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fab fa-github text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">GitHub Organization</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Akses repository pembelajaran, contoh project, dan berkontribusi pada open source projects komunitas kami.
+                        </p>
+                        <button class="w-full px-6 py-3 bg-gradient-to-r from-gray-700 to-gray-900 rounded-xl font-semibold text-white hover:shadow-lg hover:shadow-gray-700/25 transition-all duration-300">
+                            View GitHub
+                        </button>
+                    </div>
+
+                    <!-- Events -->
+                    <div class="bg-dark-card/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700 hover:border-tech-emerald/50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Tech Events</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Ikuti workshop, hackathon, dan meetup yang diadakan secara rutin untuk meningkatkan skill dan networking.
+                        </p>
+                        <button class="w-full px-6 py-3 bg-gradient-to-r from-tech-emerald to-tech-cyan rounded-xl font-semibold text-white hover:shadow-lg hover:shadow-tech-emerald/25 transition-all duration-300">
+                            View Events
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-tech-blue to-tech-purple rounded-lg flex items-center justify-center">
+                            <i class="fas fa-code text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">TechDev Academy</h3>
+                            <p class="text-sm text-gray-400">Modern Web Development</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Platform pembelajaran web development terdepan dengan teknologi modern dan komunitas yang solid.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-tech-blue/20 transition-colors duration-300">
+                            <i class="fab fa-twitter text-tech-blue"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-tech-blue/20 transition-colors duration-300">
+                            <i class="fab fa-linkedin text-tech-blue"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-tech-blue/20 transition-colors duration-300">
+                            <i class="fab fa-github text-tech-blue"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-tech-blue/20 transition-colors duration-300">
+                            <i class="fab fa-discord text-tech-blue"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Courses -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Courses</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Frontend Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Backend Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Full Stack Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Mobile Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">DevOps & Cloud</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">AI & Machine Learning</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Documentation</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Tutorials</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Code Examples</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Best Practices</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Interview Prep</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Career Guide</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Community Forum</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Bug Reports</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Feature Requests</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-tech-blue transition-colors duration-300">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 TechDev Academy. All rights reserved. Made with ❤️ for the developer community.
+                    </p>
+                    <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                        <span class="text-sm text-gray-400">Version 2.0.0</span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-tech-emerald rounded-full"></div>
+                            <span class="text-sm text-gray-400">All systems operational</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="app.ts"></script>
+</body>
+</html>
